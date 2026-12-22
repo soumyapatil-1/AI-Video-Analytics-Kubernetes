@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Analytics</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #111c31;
+            padding: 22px 7%;
+            border-bottom: 1px solid #26354d;
+        }
+
+        header h1 {
+            color: #38bdf8;
+            font-size: 25px;
+        }
+
+        header p {
+            color: #94a3b8;
+            margin-top: 7px;
+            font-size: 14px;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .panel {
+            background: #111c31;
+            border: 1px solid #26354d;
+            border-radius: 14px;
+            padding: 30px;
+        }
+
+        .panel h3 {
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .panel p {
+            color: #94a3b8;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 18px;
+            background: #0b1120;
+            border: 1px dashed #38bdf8;
+            border-radius: 9px;
+            color: #cbd5e1;
+            margin-bottom: 22px;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        .info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .info div {
+            background: #111c31;
+            border: 1px solid #26354d;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .info strong {
+            display: block;
+            color: #38bdf8;
+            margin-bottom: 8px;
+        }
+
+        .info span {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 30px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Video Analytics</h1>
+    <p>Intelligent Object Detection with Kubernetes Auto-Scaling</p>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h2>Video Analytics Dashboard</h2>
+        <p>
+            Upload a video to detect and analyze objects using
+            Artificial Intelligence and YOLO object detection.
+        </p>
+    </section>
+
+    <section class="panel">
+        <h3>Upload Video</h3>
+        <p>Select a video file to start AI-powered object detection.</p>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+
+            <input
+                type="file"
+                name="video"
+                accept=".mp4,.avi,.mov,.mkv"
+                required
+            >
+
+            <button type="submit">Start Detection</button>
+
+        </form>
+    </section>
+
+    <section class="info">
+
+        <div>
+            <strong>YOLOv8</strong>
+            <span>AI Object Detection</span>
+        </div>
+
+        <div>
+            <strong>OpenCV</strong>
+            <span>Video Processing</span>
+        </div>
+
+        <div>
+            <strong>Kubernetes</strong>
+            <span>Container Orchestration</span>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    AI Video Analytics Project | Academic Demonstration
+</footer>
+
+</body>
+</html>

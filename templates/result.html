@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection Results</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .card {
+            background: #111c31;
+            border: 1px solid #26354d;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 22px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .stat {
+            background: #0b1120;
+            padding: 18px;
+            border-radius: 9px;
+        }
+
+        .stat strong {
+            color: #38bdf8;
+            display: block;
+            font-size: 24px;
+            margin-top: 8px;
+        }
+
+        video {
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 10px;
+            background: black;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #26354d;
+        }
+
+        th {
+            color: #38bdf8;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 22px;
+            background: #0284c7;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        @media(max-width: 550px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Detection Results</h1>
+    <p>Video processing completed successfully.</p>
+
+    <section class="card">
+        <h2>Processing Summary</h2>
+
+        <div class="stats">
+            <div class="stat">
+                Total Frames
+                <strong>{{ total }}</strong>
+            </div>
+
+            <div class="stat">
+                Processed Frames
+                <strong>{{ frames }}</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Detected Objects</h2>
+        <p>Detection counts across all processed frames.</p>
+
+        {% if counts %}
+        <table>
+            <tr>
+                <th>Object</th>
+                <th>Detection Count</th>
+            </tr>
+
+            {% for label, count in counts.items() %}
+            <tr>
+                <td>{{ label }}</td>
+                <td>{{ count }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>No objects detected in this video.</p>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <h2>Processed Video</h2>
+
+        <video controls>
+            <source src="{{ url_for('output_video', filename=video) }}" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+    </section>
+
+    <a class="btn" href="/">Upload Another Video</a>
+
+</div>
+
+</body>
+</html>
